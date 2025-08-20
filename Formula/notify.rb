@@ -3,26 +3,19 @@ class Notify < Formula
   homepage "https://github.com/florianbx/notify"
   version "0.2.0"
   
-  url "https://github.com/florianbx/notify/releases/download/v0.2.0/notify-0.2.0-darwin.tar.gz"
-  sha256 "PUT_ARM64_SHA256_HERE"
+  url "https://github.com/florianbx/notify/releases/download/v0.2.0/notify-v0.2.0-darwin.tar.gz"
+  sha256 "8d9fe54f995012cce8120360866ca934284dc3059973be7f642a255c09043a51"
 
   depends_on macos: :ventura
   conflicts_with "terminal-notifier", because: "both provide notification functionality"
 
   def install
-    prefix.install "notify.app"
-    bin.install_symlink "#{prefix}/notify.app/Contents/MacOS/notify"
+    bin.install "notify"
   end
 
   def caveats
     <<~EOS
       notify requires macOS 13.0 (Ventura) or later.
-      
-      The application bundle is installed to:
-        #{prefix}/notify.app
-      
-      The command-line tool is symlinked to:
-        #{bin}/notify
         
       Note: This formula conflicts with the legacy terminal-notifier formula.
       If you have the old version installed, run:
